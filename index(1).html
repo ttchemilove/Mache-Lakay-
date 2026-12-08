@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ht">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MACHE LAKAY</title>
+  <style>
+    :root{--blue:#1456c0;--dark:#10213d;--bg:#f4f7fb;--muted:#667085;--line:#e5eaf2}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--dark)}
+    header{background:linear-gradient(120deg,#1046a0,#1976d2);color:#fff;padding:22px 16px}
+    .wrap{max-width:980px;margin:auto}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    h1{margin:0;font-size:27px}.tag{margin:7px 0 0;color:#e5efff}
+    button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:bold;cursor:pointer}
+    button.secondary{background:#e9f0fb;color:#174a9b}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    main{padding:18px 14px 45px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px;box-shadow:0 3px 12px #14213d08}
+    h2{font-size:19px;margin:0 0 12px}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #cfd8e6;border-radius:9px;font-size:15px;background:#fff;margin:6px 0 10px}
+    textarea{min-height:78px;resize:vertical}
+    label{font-size:13px;font-weight:bold;color:#344054}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .muted{color:var(--muted);font-size:13px}
+    .message{margin-top:9px;font-size:14px;min-height:18px}
+    .success{color:#087443}.error{color:#b42318}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+    .filters button{background:#e9eef7;color:#344054}
+    .filters button.active{background:var(--blue);color:white}
+    #products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+    .product{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+    .photo{height:105px;background:#eaf1fc;display:grid;place-items:center;font-size:48px;position:relative}
+    .photo small{position:absolute;top:8px;left:8px;background:#fff;padding:4px 7px;border-radius:20px;font-size:10px;color:#475467}
+    .pbody{padding:12px}.pbody h3{margin:0 0 7px;font-size:17px}
+    .price{font-size:18px;font-weight:bold;color:#1456c0;margin:8px 0}
+    .pbody p{font-size:13px;color:#667085;margin:5px 0;overflow-wrap:anywhere}
+    .contact{display:block;text-align:center;text-decoration:none;background:#128c4a;color:#fff;padding:10px;border-radius:8px;margin-top:10px;font-weight:bold}
+    .hidden{display:none!important}
+    footer{text-align:center;padding:22px;color:#667085;font-size:12px}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:23px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div><h1>🛍️ MACHE LAKAY</h1><p class="tag">Achte ak vann fasil, ann Ayiti ak lòt peyi</p></div>
+    <div class="actions"><span id="userStatus" class="muted" style="color:white">Ou pa konekte</span><button id="logoutBtn" class="secondary hidden" type="button">Dekonekte</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="accountPanel">
+    <h2>Kont achtè ak vandè</h2>
+    <p class="muted">Kreye yon kont gratis oswa konekte ak imèl ou.</p>
+    <div class="grid">
+      <div><label for="email">Imèl</label><input id="email" type="email" placeholder="egzanp@gmail.com" autocomplete="email"></div>
+      <div><label for="password">Modpas (omwen 6 karaktè)</label><input id="password" type="password" placeholder="Modpas ou" autocomplete="current-password"></div>
+    </div>
+    <label for="role">Mwen vle itilize MACHE LAKAY kòm:</label>
+    <select id="role"><option value="buyer">Achtè</option><option value="seller">Vandè</option></select>
+    <div class="actions">
+      <button id="registerBtn" type="button">Kreye kont</button>
+      <button id="loginBtn" type="button" class="secondary">Konekte</button>
+    </div>
+    <div id="authMessage" class="message"></div>
+  </section>
+
+  <section class="panel hidden" id="sellPanel">
+    <h2>➕ Mete yon pwodwi pou vann</h2>
+    <p class="muted">Se vandè ki konekte yo ki ka pibliye pwodwi.</p>
+    <form id="productForm">
+      <label for="productName">Non pwodwi a</label><input id="productName" required maxlength="70" placeholder="Egzanp: Soulye espò">
+      <div class="grid">
+        <div><label for="category">Kategori</label><select id="category"><option>Rad ak soulye</option><option>Telefòn ak elektwonik</option><option>Kay ak mèb</option><option>Manje</option><option>Bote ak swen</option><option>Machin ak moto</option><option>Lòt</option></select></div>
+        <div><label for="price">Pri</label><input id="price" type="number" min="1" step="any" required placeholder="Egzanp: 2500"></div>
+      </div>
+      <div class="grid">
+        <div><label for="currency">Lajan</label><select id="currency"><option>HTG</option><option>USD</option><option>CAD</option><option>EUR</option><option>DOP</option></select></div>
+        <div><label for="city">Vil / zòn</label><input id="city" required placeholder="Egzanp: Cap-Haïtien"></div>
+      </div>
+      <label for="emoji">Senbòl pwodwi a</label><select id="emoji"><option>📦</option><option>👟</option><option>👕</option><option>📱</option><option>🪑</option><option>🍎</option><option>💄</option><option>🚗</option><option>🎒</option></select>
+      <label for="whatsapp">Nimewo WhatsApp (ak kòd peyi)</label><input id="whatsapp" required placeholder="Egzanp: 509XXXXXXXX">
+      <label for="description">Deskripsyon</label><textarea id="description" maxlength="400" placeholder="Bay detay sou pwodwi a..."></textarea>
+      <button id="publishBtn" type="submit">Pibliye pwodwi a</button>
+      <div id="productMessage" class="message"></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>🔎 Chèche pwodwi</h2>
+    <input id="searchInput" type="search" placeholder="Ekri non pwodwi oswa vil...">
+    <div class="filters" id="filters">
+      <button type="button" class="active" data-category="Tout">Tout</button>
+      <button type="button" data-category="Rad ak soulye">Rad ak soulye</button>
+      <button type="button" data-category="Telefòn ak elektwonik">Elektwonik</button>
+      <button type="button" data-category="Kay ak mèb">Kay ak mèb</button>
+      <button type="button" data-category="Manje">Manje</button>
+      <button type="button" data-category="Lòt">Lòt</button>
+    </div>
+    <div id="products"><p class="muted">Ap chèche pwodwi yo...</p></div>
+    <div id="listMessage" class="message"></div>
+  </section>
+</main>
+<footer>© MACHE LAKAY — Achte ak vann pi fasil.</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, doc, setDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCeTcRUrn7-qI0PM_jRARNQ-CNEZIRoVFc",
+    authDomain: "mache-lakay-c8289.firebaseapp.com",
+    projectId: "mache-lakay-c8289",
+    storageBucket: "mache-lakay-c8289.firebasestorage.app",
+    messagingSenderId: "122425884412",
+    appId: "1:122425884412:web:8cd256a479c416b1dfe179",
+    measurementId: "G-R7K023BLN8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const $ = id => document.getElementById(id);
+  let currentUser = null;
+  let currentRole = "buyer";
+  let allProducts = [];
+  let selectedCategory = "Tout";
+
+  function message(id, text, kind="") {
+    const el = $(id); el.textContent = text; el.className = "message " + kind;
+  }
+  function friendlyError(error) {
+    const code = error?.code || "";
+    const messages = {
+      "auth/email-already-in-use":"Imèl sa deja gen yon kont.",
+      "auth/invalid-email":"Adrès imèl la pa sanble kòrèk.",
+      "auth/weak-password":"Modpas la dwe gen omwen 6 karaktè.",
+      "auth/invalid-credential":"Imèl oswa modpas la pa kòrèk.",
+      "auth/network-request-failed":"Pwoblèm koneksyon entènèt. Eseye ankò.",
+      "permission-denied":"Aksè a bloke nan règ Firebase yo. Nou bezwen verifye règ yo."
+    };
+    return messages[code] || error?.message || "Gen yon pwoblèm. Eseye ankò.";
+  }
+
+  $("registerBtn").addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    const role = $("role").value;
+    if (!email || password.length < 6) return message("authMessage","Mete yon imèl valab ak yon modpas ki gen omwen 6 karaktè.","error");
+    $("registerBtn").disabled = true;
+    try {
+      const credential = await createUserWithEmailAndPassword(auth,email,password);
+      await setDoc(doc(db,"users",credential.user.uid), {
+        email: credential.user.email, role, createdAt: serverTimestamp()
+      });
+      message("authMessage","Kont ou kreye avèk siksè!","success");
+    } catch (error) {
+      message("authMessage",friendlyError(error),"error");
+    } finally { $("registerBtn").disabled = false; }
+  });
+
+  $("loginBtn").addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    if (!email || !password) return message("authMessage","Mete imèl ak modpas ou.","error");
+    $("loginBtn").disabled = true;
+    try {
+      await signInWithEmailAndPassword(auth,email,password);
+      message("authMessage","Ou konekte avèk siksè!","success");
+    } catch (error) {
+      message("authMessage",friendlyError(error),"error");
+    } finally { $("loginBtn").disabled = false; }
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    try { await signOut(auth); } catch(error) { message("authMessage",friendlyError(error),"error"); }
+  });
+
+  onAuthStateChanged(auth, async user => {
+    currentUser = user;
+    $("logoutBtn").classList.toggle("hidden",!user);
+    $("userStatus").textContent = user ? user.email : "Ou pa konekte";
+    $("accountPanel").classList.toggle("hidden",!!user);
+    $("sellPanel").classList.add("hidden");
+    currentRole = "buyer";
+    if (user) {
+      try {
+        const { getDoc } = await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+        const profile = await getDoc(doc(db,"users",user.uid));
+        currentRole = profile.exists() ? profile.data().role : "buyer";
+        if (currentRole === "seller") $("sellPanel").classList.remove("hidden");
+        $("userStatus").textContent = (currentRole === "seller" ? "Vandè: " : "Achtè: ") + user.email;
+      } catch(error) {
+        message("authMessage",friendlyError(error),"error");
+      }
+    }
+  });
+
+  function safeText(value) { return String(value ?? ""); }
+  function renderProducts() {
+    const container = $("products");
+    const term = $("searchInput").value.trim().toLowerCase();
+    const filtered = allProducts.filter(p => {
+      const matchesCategory = selectedCategory === "Tout" || p.category === selectedCategory;
+      const matchesTerm = [p.name,p.city,p.description].some(v => safeText(v).toLowerCase().includes(term));
+      return matchesCategory && matchesTerm;
+    });
+    container.replaceChildren();
+    if (!filtered.length) {
+      const empty = document.createElement("p"); empty.className="muted"; empty.textContent="Pa gen pwodwi ki koresponn ak rechèch la pou kounye a.";
+      container.appendChild(empty); return;
+    }
+    filtered.forEach(p => {
+      const article = document.createElement("article"); article.className="product";
+      const photo = document.createElement("div"); photo.className="photo";
+      const icon = document.createElement("span"); icon.textContent=p.emoji || "📦"; photo.appendChild(icon);
+      const body = document.createElement("div"); body.className="pbody";
+      const title = document.createElement("h3"); title.textContent=safeText(p.name);
+      const price = document.createElement("div"); price.className="price"; price.textContent=Number(p.price).toLocaleString()+" "+safeText(p.currency);
+      const category = document.createElement("p"); category.textContent=safeText(p.category)+" • "+safeText(p.city);
+      const desc = document.createElement("p"); desc.textContent=safeText(p.description);
+      const contact = document.createElement("a"); contact.className="contact"; contact.textContent="Kontakte vandè sou WhatsApp";
+      const number = safeText(p.whatsapp).replace(/\D/g,"");
+      contact.href = number ? "https://wa.me/"+number : "#";
+      contact.target="_blank"; contact.rel="noopener";
+      body.append(title,price,category,desc,contact); article.append(photo,body); container.appendChild(article);
+    });
+  }
+
+  async function loadProducts() {
+    try {
+      const result = await getDocs(query(collection(db,"products"),orderBy("createdAt","desc")));
+      allProducts = result.docs.map(d => ({id:d.id,...d.data()}));
+      renderProducts();
+      message("listMessage","","");
+    } catch(error) {
+      renderProducts();
+      message("listMessage","Nou poko ka chaje pwodwi yo. Verifye règ Firestore yo ak koneksyon entènèt la.","error");
+    }
+  }
+
+  $("productForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!currentUser || currentRole !== "seller") return message("productMessage","Ou dwe konekte kòm vandè pou pibliye.","error");
+    const product = {
+      name:$("productName").value.trim(),
+      category:$("category").value,
+      price:Number($("price").value),
+      currency:$("currency").value,
+      city:$("city").value.trim(),
+      emoji:$("emoji").value,
+      whatsapp:$("whatsapp").value.trim(),
+      description:$("description").value.trim(),
+      sellerId:currentUser.uid,
+      createdAt:serverTimestamp()
+    };
+    if (!product.name || !product.city || !product.whatsapp || !Number.isFinite(product.price) || product.price <= 0) {
+      return message("productMessage","Tanpri verifye non, pri, vil ak WhatsApp la.","error");
+    }
+    $("publishBtn").disabled=true;
+    try {
+      await addDoc(collection(db,"products"),product);
+      $("productForm").reset();
+      message("productMessage","Pwodwi ou a pibliye!","success");
+      await loadProducts();
+    } catch(error) {
+      message("productMessage",friendlyError(error),"error");
+    } finally { $("publishBtn").disabled=false; }
+  });
+
+  $("searchInput").addEventListener("input",renderProducts);
+  $("filters").addEventListener("click",event => {
+    const button=event.target.closest("button[data-category]");
+    if(!button)return;
+    selectedCategory=button.dataset.category;
+    $("filters").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===button));
+    renderProducts();
+  });
+
+  loadProducts();
+</script>
+</body>
+</html>
